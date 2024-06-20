@@ -58,14 +58,15 @@ class StartUpImage:
         disp.begin()
 
         # Load an image.
-        info = Image.new("RGB", (240, 240))
+        # info = Image.new("RGB", (240, 240))
+        info = Image.open("raspberry-pi.png")
 
         info_text = ImageDraw.Draw(info)
         info_text.text(
             (4, 4),
             f"{host_name}:\n{host_ip}\nShairport-Sync:\n{shairportSyncVersion}",
             font=bigInfoFont,
-            fill=(255, 255, 255),
+            fill=(0, 0, 255),
         )
 
         disp.display(info)
