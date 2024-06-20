@@ -52,7 +52,7 @@ class StartUpImage:
         WIDTH = disp.width
         HEIGHT = disp.height
 
-        bigInfoFont = ImageFont.truetype("FreeSansBold.otf", 24)
+        bigInfoFont = ImageFont.truetype("FreeSansBold.otf", 28)
 
         # Initialize display.
         disp.begin()
