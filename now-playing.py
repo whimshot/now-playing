@@ -67,7 +67,7 @@ class StartUpImage:
             f"{host_name}:\n{host_ip}\nShairport-Sync:\n{shairportSyncVersion}",
             font=bigInfoFont,
             fill=(0, 0, 255),
-            stroke_width=2, stroke_fill=(255, 255, 0),
+            stroke_width=2, stroke_fill=(0, 255, 0),
         )
 
         disp.display(info)
