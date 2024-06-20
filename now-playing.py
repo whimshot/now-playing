@@ -59,10 +59,10 @@ class StartUpImage:
 
         # Load an image.
         # info = Image.new("RGB", (240, 240))
-        info = Image.open("raspberry-pi.png")
+        startupImage = Image.open("raspberry-pi.png")
 
-        info_text = ImageDraw.Draw(info)
-        info_text.text(
+        startupImage_text = ImageDraw.Draw(startupImage)
+        startupImage_text.text(
             (4, 4),
             f"{host_name}:\n{host_ip}\nShairport-Sync:\n{shairportSyncVersion}",
             font=bigInfoFont,
@@ -70,7 +70,7 @@ class StartUpImage:
             stroke_width=2, stroke_fill=(0, 255, 0),
         )
 
-        disp.display(info)
+        disp.display(startupImage)
 
 
 class OnMyWatch:
