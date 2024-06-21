@@ -70,6 +70,7 @@ class StartUpImage:
             stroke_width=2, stroke_fill=(0, 255, 0),
         )
 
+        logger.info("Displaying startup image.")
         disp.display(startupImage)
 
 
