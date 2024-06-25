@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import logging
+import os
 import socket
 import st7789
 import time
@@ -82,6 +83,10 @@ class OnMyWatch:
         self.observer = Observer()
 
     def run(self):
+        # first make sure the directory we want to watch is present
+        while not os.path.exists(self.coverArtDirectory):
+            time.sleep(1)
+        # now set up the handler
         event_handler = Handler()
         self.observer.schedule(event_handler, self.coverArtDirectory, recursive=True)
         self.observer.start()
