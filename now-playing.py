@@ -20,7 +20,7 @@ logging.basicConfig(
 )
 
 SPI_SPEED_MHZ = 80
-
+BIG_FONT_SIZE = 24
 
 class StartUpImage:
     """Create and display basic host information as initial image."""
@@ -53,7 +53,7 @@ class StartUpImage:
         WIDTH = disp.width
         HEIGHT = disp.height
 
-        bigInfoFont = ImageFont.truetype("FreeSansBold.otf", 28)
+        bigInfoFont = ImageFont.truetype("FreeSansBold.otf", BIG_FONT_SIZE)
 
         # Initialize display.
         disp.begin()
