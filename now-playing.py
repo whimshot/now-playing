@@ -22,6 +22,7 @@ logging.basicConfig(
 SPI_SPEED_MHZ = 80
 BIG_FONT_SIZE = 24
 
+
 class StartUpImage:
     """Create and display basic host information as initial image."""
 
@@ -68,7 +69,8 @@ class StartUpImage:
             f"{host_name}:\n{host_ip}\nShairport-Sync:\n{shairportSyncVersion}",
             font=bigInfoFont,
             fill=(0, 0, 255),
-            stroke_width=2, stroke_fill=(0, 255, 0),
+            stroke_width=2,
+            stroke_fill=(0, 255, 0),
         )
 
         logger.info("Displaying startup image.")
