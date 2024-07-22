@@ -103,7 +103,6 @@ class OnMyWatch:
 
 
 class Handler(FileSystemEventHandler):
-
     def on_created(self, event):
         if event:
             # Event is created, you can process it now
