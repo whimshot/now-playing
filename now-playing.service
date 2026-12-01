@@ -1,0 +1,18 @@
+[Unit]
+Description=My Python Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/myproject
+# Point directly to the virtual environment's Python binary
+ExecStart=/home/pi/.virtualenvs/now-playing/bin/python /home/pi/projects/nowp-laying/now-playing.py
+# Ensures print() statements appear in logs immediately
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
