@@ -2,8 +2,10 @@
 
 import logging
 import os
+import signal
 import socket
 import st7789
+import sys
 import time
 
 from PIL import Image, ImageDraw, ImageFont
@@ -135,8 +137,44 @@ class Handler(FileSystemEventHandler):
             disp.display(image)
 
 
-if __name__ == "__main__":
-    info = StartUpImage()
-    info.display()
+class ServiceRunner:
+
+  def __init__(self):
+    self.running = True
+    # 2. Catch OS termination signals for a graceful shutdown
+    signal.signal(signal.SIGINT, self.shutdown)
+    signal.signal(signal.SIGTERM, self.shutdown)
+
+  def shutdown(self, signum, frame):
+    logging.info(f"Received signal {signum}. Shutting down gracefully...")
+    self.running = False
+
+  def do_work(self):
+    # --- REPLACE THIS WITH YOUR ACTUAL TASK ---
+    logging.info("Service is running and performing background work...")
     watch = OnMyWatch()
     watch.run()
+    # ------------------------------------------
+
+  def run(self):
+    logging.info("Service started.")
+    while self.running:
+      try:
+        info = StartUpImage()
+        info.display()
+        self.do_work()
+      except Exception as e:
+        # Catch errors so a single failure doesn't crash the whole service
+        logging.error(f"Error during execution: {e}", exc_info=True)
+
+      # Sleep in 1-second chunks so the script responds quickly to stop commands
+      for _ in range(10):  # Runs do_work() every 10 seconds
+        if not self.running:
+          break
+        time.sleep(1)
+
+    logging.info("Cleanup complete. Service stopped.")
+
+if __name__ == "__main__":
+  service = ServiceRunner()
+  service.run()
